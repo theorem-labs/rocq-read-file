@@ -1,7 +1,10 @@
 (dirs :standard \ perf)
 
+; -Q: see theories/dune.
 (rocq.theory
  (name ReadFile_Tests)
+ (flags
+  (:standard -Q %{rocq:rocqlib}/user-contrib/micromega_plugin micromega_plugin))
  (theories ReadFile)
  (plugins rocq-read-file.plugin))
 

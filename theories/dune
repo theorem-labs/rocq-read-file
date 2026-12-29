@@ -1,5 +1,12 @@
+; Stdlib after 9.2.0 loads the theory micromega_plugin of another opam package,
+; and dune does not know the dependencies of an installed theory.  Where that
+; package is not installed, which an older Stdlib does not need, the directory
+; is absent, and Rocq warns that it cannot open it.  As a member of
+; (theories ...) an absent theory would be an error.
 (rocq.theory
  (name ReadFile)
  (package rocq-read-file)
  (plugins rocq-read-file.plugin)
+ (flags
+  (:standard -Q %{rocq:rocqlib}/user-contrib/micromega_plugin micromega_plugin))
  (theories Stdlib))

@@ -24,6 +24,8 @@ jobs:
             dune_version: '3.23.1'
           - rocq_version: '9.2'
             dune_version: '3.23.1'
+          - rocq_version: '9.3'
+            dune_version: '3.23.1'
           # Rocq dev and its stdlib use the rocq build language, so this lane
           # directly checks the Dune release that deleted the coq extension.
           - rocq_version: 'dev'
@@ -48,6 +50,14 @@ jobs:
             endGroup
             startGroup "Pin Dune ${{ matrix.dune_version }}"
               opam update
+              if [ "${{ matrix.rocq_version }}" = dev ]; then
+                # Stdlib's master needs the plugin's master, and the two change
+                # together. This pin can go once the plugin's opam file in
+                # rocq-extra-dev allows Dune 3.24, as the one in its own
+                # repository does.
+                opam pin add -n -k git -y rocq-micromega-plugin.dev \
+                  "git+https://github.com/rocq-prover/micromega-plugin#master"
+              fi
               opam pin add -k version -y dune "${{ matrix.dune_version }}"
             endGroup
           script: |

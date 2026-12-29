@@ -1,5 +1,8 @@
+; -Q: see theories/dune of the parent project.
 (rocq.theory
  (name ReadFile_Perf)
+ (flags
+  (:standard -Q %{rocq:rocqlib}/user-contrib/micromega_plugin micromega_plugin))
  (theories ReadFile Stdlib)
  (plugins rocq-read-file.plugin))
 
