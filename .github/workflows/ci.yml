@@ -48,6 +48,13 @@ jobs:
             endGroup
             startGroup "Pin Dune ${{ matrix.dune_version }}"
               opam update
+              if [ "${{ matrix.rocq_version }}" = dev ]; then
+                # Stdlib's master needs the plugin's development version. Its
+                # opam file in rocq-extra-dev excludes Dune 3.24; the one in its
+                # own repository does not.
+                opam pin add -n -k git -y rocq-micromega-plugin.dev \
+                  "git+https://github.com/rocq-prover/micromega-plugin#6220106d4778f8a7bdb3907404691b2c51559634"
+              fi
               opam pin add -k version -y dune "${{ matrix.dune_version }}"
             endGroup
           script: |
